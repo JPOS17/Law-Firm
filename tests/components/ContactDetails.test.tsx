@@ -42,6 +42,6 @@ describe('ContactDetails', () => {
   it('shows the office hours', () => {
     render(<ContactDetails />)
 
-    expect(screen.getByText(site.hours)).toBeVisible()
+    expect(screen.getByText('Horario').parentElement).toHaveTextContent(site.hours)
   })
 })

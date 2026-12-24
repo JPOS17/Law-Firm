@@ -1,3 +1,4 @@
+import { OfficeHours } from '@/components/OfficeHours'
 import { site } from '@/content/site'
 
 // Practical details right under the hero, so a visitor never has to hunt for them
@@ -21,7 +22,9 @@ export function OfficeStrip() {
         </div>
         <div>
           <dt>Horario</dt>
-          <dd>{site.hours}</dd>
+          <dd>
+            <OfficeHours />
+          </dd>
         </div>
         <div>
           <dt>Teléfono</dt>

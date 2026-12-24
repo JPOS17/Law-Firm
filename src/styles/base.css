@@ -65,4 +65,9 @@ a:hover {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* A soft fade moves nothing, so the practice area details may keep one. */
+  .explorer__detail {
+    transition-duration: 0.4s, 0.4s, 0s !important;
+  }
 }

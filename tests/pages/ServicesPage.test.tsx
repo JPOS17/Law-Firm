@@ -29,22 +29,19 @@ describe('ServicesPage', () => {
     }
   })
 
-  // Every area starts closed, and clicking its name opens its description.
-  it('starts with every area closed and opens one when its name is clicked', async () => {
+  // Nothing is open at first. Choosing an area shows its details, and going back hides them.
+  it('opens the details of the clicked area and closes them again', async () => {
     renderAt('/servicios')
     const user = userEvent.setup({ delay: null })
+    const card = await screen.findByRole('button', { name: services[1]?.title })
 
-    for (const service of services) {
-      expect(await screen.findByRole('button', { name: service.title })).toHaveAttribute(
-        'aria-expanded',
-        'false',
-      )
-    }
+    await user.click(card)
+    const details = screen.getByRole('region', { name: services[1]?.title })
+    expect(details).not.toHaveAttribute('inert')
 
-    const first = services[0]
-    const firstButton = screen.getByRole('button', { name: first?.title })
-    await user.click(firstButton)
-    expect(firstButton).toHaveAttribute('aria-expanded', 'true')
+    await user.click(screen.getByRole('button', { name: /Todas las áreas/ }))
+    expect(details).toHaveAttribute('inert')
+    expect(card).toHaveFocus()
   })
 
   // Arriving from a link like /servicios#area-de-practica-3 opens that area.
@@ -52,10 +49,7 @@ describe('ServicesPage', () => {
     const target = services[2]
     renderAt(`/servicios#${target?.slug}`)
 
-    expect(await screen.findByRole('button', { name: target?.title })).toHaveAttribute(
-      'aria-expanded',
-      'true',
-    )
+    expect(await screen.findByRole('region', { name: target?.title })).toBeVisible()
   })
 
   // The page ends with a call to action that leads to the contact page.
