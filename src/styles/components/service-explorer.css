@@ -1,0 +1,205 @@
+.explorer {
+  /* One move for everything, so the cards and the details travel together */
+  --slide: 1.3s cubic-bezier(0.7, 0, 0.2, 1);
+
+  display: grid;
+  overflow: clip;
+  scroll-margin-top: 6rem;
+}
+
+/* The cards and the details share the same space, one over the other */
+.explorer__cards,
+.explorer__detail {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.explorer__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-content: start;
+  padding: 0;
+  list-style: none;
+  transition:
+    transform var(--slide),
+    opacity var(--slide);
+}
+
+.explorer__heading {
+  scroll-margin-top: 6rem;
+}
+
+.explorer__card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, #3b7f92, #0f1a2b 80%);
+  color: #fff;
+  font: inherit;
+  font-size: var(--text-lg);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Shades for the cards that don't have a photo yet */
+.explorer__card[data-variant='1'] {
+  background: linear-gradient(225deg, #6a629a, #0f1a2b 80%);
+}
+
+.explorer__card[data-variant='2'] {
+  background: linear-gradient(45deg, #0f1a2b 20%, #8d6d4a);
+}
+
+.explorer__card[data-variant='3'] {
+  background: linear-gradient(315deg, #0f1a2b 20%, #4d7c59);
+}
+
+.explorer__card:focus-visible {
+  outline-offset: -4px;
+}
+
+.explorer__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.explorer__card:hover .explorer__photo {
+  transform: scale(1.07);
+}
+
+/* Navy shade, so that the name stays readable over any photo */
+.explorer__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%, rgb(15 26 43 / 0.9));
+}
+
+.explorer__label {
+  position: relative;
+  z-index: 1;
+  overflow-wrap: anywhere;
+}
+
+/* The details wait off to the right */
+.explorer__detail {
+  z-index: 1;
+  visibility: hidden;
+  background: var(--color-bg);
+  transform: translateX(100%);
+  transition:
+    transform var(--slide),
+    opacity var(--slide),
+    visibility 0s 1.3s;
+}
+
+.explorer[data-open='true'] .explorer__detail {
+  visibility: visible;
+  transform: none;
+  transition:
+    transform var(--slide),
+    opacity var(--slide),
+    visibility 0s;
+}
+
+.explorer[data-open='true'] .explorer__cards {
+  opacity: 0.2;
+  transform: translateX(-30%);
+}
+
+.explorer__back {
+  min-height: 2.75rem;
+  margin-bottom: var(--space-6);
+  padding-inline: var(--space-4);
+  border: 1px solid var(--color-primary-900);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.explorer__body {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.explorer__title {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-2xl);
+}
+
+.explorer__description {
+  max-width: 55ch;
+  margin-bottom: var(--space-6);
+  font-size: var(--text-lg);
+}
+
+/* The text settles into place just after the panel arrives */
+.explorer[data-open='true'] .explorer__text > * {
+  animation: explorer-in 0.7s ease 0.8s backwards;
+}
+
+.explorer[data-open='true'] .explorer__text > :nth-child(2) {
+  animation-delay: 0.92s;
+}
+
+.explorer[data-open='true'] .explorer__text > :nth-child(3) {
+  animation-delay: 1.04s;
+}
+
+@keyframes explorer-in {
+  from {
+    opacity: 0;
+    transform: translateX(2.5rem);
+  }
+}
+
+@media (min-width: 48rem) {
+  .explorer__cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Four areas make one full row, not a row of three and one left over */
+  .explorer__cards[data-count='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .explorer__body {
+    grid-template-columns: 3fr 2fr;
+    gap: var(--space-12);
+  }
+}
+
+/* With animations turned off on the device: nothing travels, the details just fade in.
+   The fade's length is set in base.css, beside the rule that switches motion off. */
+@media (prefers-reduced-motion: reduce) {
+  .explorer__detail {
+    opacity: 0;
+    transform: none;
+  }
+
+  .explorer[data-open='true'] .explorer__detail {
+    opacity: 1;
+  }
+
+  .explorer[data-open='true'] .explorer__cards {
+    transform: none;
+  }
+
+  .explorer__card:hover .explorer__photo {
+    transform: none;
+  }
+}

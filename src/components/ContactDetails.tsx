@@ -1,3 +1,4 @@
+import { OfficeHours } from '@/components/OfficeHours'
 import { WhatsAppLink } from '@/components/WhatsAppLink'
 import { site } from '@/content/site'
 
@@ -41,7 +42,9 @@ export function ContactDetails() {
         </div>
         <div>
           <dt className="contact-details__term">Horario</dt>
-          <dd className="contact-details__value">{site.hours}</dd>
+          <dd className="contact-details__value">
+            <OfficeHours />
+          </dd>
         </div>
       </dl>
     </div>

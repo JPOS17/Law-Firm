@@ -7,6 +7,15 @@ import { afterEach, vi } from 'vitest'
 window.scrollTo = vi.fn()
 Element.prototype.scrollIntoView = vi.fn()
 
+// jsdom doesn't implement opening and closing dialogs either.
+HTMLDialogElement.prototype.showModal = function () {
+  this.open = true
+}
+HTMLDialogElement.prototype.close = function () {
+  this.open = false
+  this.dispatchEvent(new Event('close'))
+}
+
 // jsdom never loads images, so the real preloader would wait for its timeout. Resolve at once.
 vi.mock('@/lib/preloadImage', () => ({
   preloadImage: () => Promise.resolve(),

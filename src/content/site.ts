@@ -10,6 +10,13 @@ const address = {
   postalCode: '20127',
 }
 
+// Kept in parts so that the page can break lines between them, never inside one.
+const officeHours = {
+  days: 'Lunes a Jueves',
+  morning: '8:30–14:00 y',
+  afternoon: '16:00–19:00 h',
+}
+
 const addressLine = `${address.street}, ${address.area}, ${address.postalCode} ${address.city}`
 
 export const site = {
@@ -35,7 +42,8 @@ export const site = {
   phone: { label: '449 793 4407', href: 'tel:+524497934407' },
   email: 'contacto@delgadoabogados.com.mx',
   whatsapp: { href: 'https://wa.me/524491024287' },
-  hours: 'Lunes a Jueves, 8:30–14:00 y 16:00–19:00 h',
+  officeHours,
+  hours: `${officeHours.days}, ${officeHours.morning} ${officeHours.afternoon}`,
   map: {
     linkUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressLine)}`,
     embedUrl: `https://www.google.com/maps?q=${encodeURIComponent(addressLine)}&output=embed`,

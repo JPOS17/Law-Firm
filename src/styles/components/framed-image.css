@@ -1,0 +1,16 @@
+.framed-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.framed-image--placeholder {
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  border: 1px dashed var(--color-neutral-600);
+  background: var(--color-bg-alt);
+  color: var(--color-text-muted);
+  text-align: center;
+}

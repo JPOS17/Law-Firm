@@ -61,10 +61,7 @@ describe('HomePage', () => {
 
     const heading = await screen.findByRole('heading', { level: 3, name: first?.title })
     expect(heading).toHaveAttribute('id', first?.slug)
-    expect(screen.getByRole('button', { name: first?.title })).toHaveAttribute(
-      'aria-expanded',
-      'true',
-    )
+    expect(screen.getByRole('region', { name: first?.title })).toBeVisible()
     await waitFor(() => expect(scrollIntoView).toHaveBeenCalled())
   })
 

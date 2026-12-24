@@ -1,8 +1,13 @@
+import type { Photo } from '@/components/FramedImage'
+
 export type Service = {
   // Used as the anchor on the services page, so the home page can link straight to it
   slug: string
   title: string
   description: string
+  // Optional: without one, a placeholder shows. To add it, save the file in src/assets,
+  // import it at the top of this file, and set image: { src: yourImport, alt: '...' }.
+  image?: Photo
 }
 
 // Placeholder areas of practice. Replace them with the firm's real list.

@@ -1,11 +1,12 @@
+import { AreaPanels } from '@/components/AreaPanels'
 import { ContactBand } from '@/components/ContactBand'
 import { Hero } from '@/components/Hero'
 import { OfficeStrip } from '@/components/OfficeStrip'
-import { IndexList } from '@/components/IndexList'
+import { FramedImage } from '@/components/FramedImage'
 import { ProcessSteps } from '@/components/ProcessSteps'
 import { Section } from '@/components/Section'
 import { Seo } from '@/components/Seo'
-import { heroImages } from '@/content/images'
+import { heroImages, introImage } from '@/content/images'
 import { homePage } from '@/content/pages/home'
 import { services } from '@/content/services'
 
@@ -26,14 +27,10 @@ export function HomePage() {
       <OfficeStrip />
       <div className="container section intro">
         <p className="intro__text">{page.intro}</p>
+        <FramedImage photo={introImage} placeholder="Fotografía del despacho" />
       </div>
-      <Section title={page.services.title} intro={page.services.intro} tone="alt">
-        <IndexList
-          items={services.map((service) => ({
-            label: service.title,
-            to: `/servicios#${service.slug}`,
-          }))}
-        />
+      <Section title={page.services.title} intro={page.services.intro} tone="alt" layout="stacked">
+        <AreaPanels services={services} />
       </Section>
       <Section title={page.process.title} intro={page.process.intro} tone="dark">
         <ProcessSteps steps={page.process.steps} />
