@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { logoReversedImage } from '@/content/images'
 import { site } from '@/content/site'
 
 export function SiteFooter() {
@@ -8,7 +9,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="container site-footer__inner">
         <div>
-          <p className="site-footer__name">{site.name}</p>
+          <img {...logoReversedImage} className="site-footer__logo" alt={site.name} />
           <p>{site.tagline}</p>
         </div>
         <address className="site-footer__address">

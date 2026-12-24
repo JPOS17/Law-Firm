@@ -101,7 +101,7 @@ describe('structured data', () => {
     expect(data['@type']).toBe('LegalService')
     expect(data.name).toBe(site.name)
     expect(data.url).toBe(`${site.url}/`)
-    expect(data.telephone).toBe('+524498040203')
+    expect(data.telephone).toBe('+524497934407')
     expect(data.email).toBe(site.email)
     expect(data.address).toMatchObject({
       '@type': 'PostalAddress',

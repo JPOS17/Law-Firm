@@ -149,6 +149,15 @@
   text-decoration: none;
 }
 
+.office-strip .office-strip__map-link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-500);
+}
+
+.office-strip a:hover {
+  color: var(--color-accent-700);
+}
+
 @media (min-width: 48rem) {
   .office-strip__list {
     grid-template-columns: 1.4fr 1.2fr 0.8fr;

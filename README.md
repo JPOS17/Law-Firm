@@ -160,7 +160,7 @@ Link-preview apps don't run JavaScript, so their tags must stay in `index.html`,
 
 **When you add an article:** add it to `content/posts.ts`, then add its address (with `<lastmod>` set to the post date) to `public/sitemap.xml`. The tests fail until you do.
 
-**When the logo arrives:** replace `public/og-image.png` (keep the name and the 1200x630 size) and `public/apple-touch-icon.png` (180x180), then add `logo` to `components/StructuredData.tsx`.
+**Logo files:** the header and footer use `src/assets/logo.webp`. The tab icons (`public/favicon.ico`, `public/favicon.svg`), touch icon, share image and `public/logo.png` (for Google) are generated from the same artwork, so replace them together if the logo changes.
 
 **When the final domain is confirmed:** change `url` in `site.ts`, then the three addresses in `index.html` (`og:url`, `og:image`) and the ones in `public/robots.txt` and `public/sitemap.xml`.
 

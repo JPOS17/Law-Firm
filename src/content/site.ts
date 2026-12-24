@@ -24,7 +24,6 @@ export const site = {
   // States where the firm takes cases (from the client's questionnaire).
   areasServed: ['Aguascalientes', 'Guanajuato', 'Jalisco'],
   // The picture shown when a link is shared (WhatsApp, Facebook, LinkedIn...).
-  // TODO(client): replace public/og-image.png with the real logo artwork (1200x630 px).
   shareImage: {
     path: '/og-image.png',
     width: 1200,
@@ -33,11 +32,10 @@ export const site = {
   },
   year: new Date().getFullYear(),
   address,
-  phone: { label: '449 804 0203', href: 'tel:+524498040203' },
-  email: 'jjdg@delgadoabogados.com.mx',
-  whatsapp: { href: 'https://wa.me/524498040203' },
-  // TODO(client): confirm the real office hours
-  hours: 'Lunes a viernes, de 9:00 a 17:00 h',
+  phone: { label: '449 793 4407', href: 'tel:+524497934407' },
+  email: 'contacto@delgadoabogados.com.mx',
+  whatsapp: { href: 'https://wa.me/524491024287' },
+  hours: 'Lunes a Jueves, 8:30–14:00 y 16:00–19:00 h',
   map: {
     linkUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressLine)}`,
     embedUrl: `https://www.google.com/maps?q=${encodeURIComponent(addressLine)}&output=embed`,

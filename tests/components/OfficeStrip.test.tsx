@@ -14,6 +14,15 @@ describe('OfficeStrip', () => {
     expect(strip).toHaveTextContent(site.hours)
   })
 
+  // The address opens the office in Google Maps.
+  it('links the address to Google Maps in a new tab', () => {
+    render(<OfficeStrip />)
+
+    const link = screen.getByRole('link', { name: new RegExp(site.address.street) })
+    expect(link).toHaveAttribute('href', site.map.linkUrl)
+    expect(link).toHaveAttribute('target', '_blank')
+  })
+
   // The phone number should be a link that starts a call on a phone.
   it('links the phone number so it can be called', () => {
     render(<OfficeStrip />)

@@ -8,7 +8,15 @@ export function OfficeStrip() {
         <div>
           <dt>Oficina</dt>
           <dd>
-            {site.address.street}, {site.address.area}
+            <a
+              className="office-strip__map-link"
+              href={site.map.linkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {site.address.street}, {site.address.area}
+              <span className="visually-hidden"> (abre Google Maps en una pestaña nueva)</span>
+            </a>
           </dd>
         </div>
         <div>
