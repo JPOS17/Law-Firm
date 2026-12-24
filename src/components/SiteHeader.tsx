@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
+import { logoImage } from '@/content/images'
 import { site } from '@/content/site'
 
 export function SiteHeader() {
@@ -39,7 +40,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container site-header__inner">
         <Link to="/" className="site-header__brand">
-          {site.name}
+          <img {...logoImage} className="site-header__logo" alt={site.name} />
         </Link>
         <button
           ref={buttonRef}

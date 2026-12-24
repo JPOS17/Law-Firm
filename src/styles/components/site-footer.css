@@ -10,13 +10,9 @@
   gap: var(--space-12);
 }
 
-.site-footer__name {
-  max-width: 12ch;
-  color: var(--color-white);
-  font-family: var(--font-heading);
-  font-size: var(--text-2xl);
-  font-weight: 300;
-  line-height: 1.05;
+.site-footer__logo {
+  width: min(100%, 18rem);
+  height: auto;
 }
 
 .site-footer__inner > div > p:last-child {

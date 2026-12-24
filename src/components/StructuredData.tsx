@@ -11,9 +11,9 @@ const data = {
   description: site.description,
   url: `${site.url}/`,
   image: `${site.url}${site.shareImage.path}`,
-  // TODO(client): add "logo" when the real logo arrives, and "openingHoursSpecification"
-  // once the office hours are confirmed. Also add "sameAs" with the Google Business Profile
-  // and social network addresses.
+  logo: `${site.url}/logo.png`,
+  // TODO(client): add "openingHoursSpecification" once the office days are confirmed. Also add
+  // "sameAs" with the Google Business Profile and social network addresses.
   telephone: site.phone.href.replace('tel:', ''),
   email: site.email,
   address: {
