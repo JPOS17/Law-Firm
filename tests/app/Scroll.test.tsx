@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { homePage } from '@/content/pages/home'
+import { publicationsPage } from '@/content/pages/publications'
 import { renderAt } from '../renderAt'
 
 describe('scrolling between pages', () => {
@@ -13,8 +14,8 @@ describe('scrolling between pages', () => {
     await screen.findByRole('heading', { level: 1, name: homePage.hero.title })
     scrollTo.mockClear()
 
-    await user.click(screen.getByRole('link', { name: 'Equipo' }))
-    await screen.findByRole('heading', { level: 1, name: 'Nuestro Equipo' })
+    await user.click(screen.getByRole('link', { name: 'Publicaciones' }))
+    await screen.findByRole('heading', { level: 1, name: publicationsPage.title })
 
     expect(scrollTo).toHaveBeenCalledWith(0, 0)
   })

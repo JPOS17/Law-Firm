@@ -19,6 +19,10 @@ const officeHours = {
 
 const addressLine = `${address.street}, ${address.area}, ${address.postalCode} ${address.city}`
 
+// The team page is switched off for now. To bring it back: change this to true, and in
+// public/sitemap.xml remove the comment marks around its address.
+export const showTeamPage: boolean = false
+
 export const site = {
   name: 'Delgado Gutiérrez Abogados',
   tagline: 'Asesoría y planeación estratégica legal',
@@ -53,7 +57,7 @@ export const site = {
   nav: [
     { label: 'La Firma', to: '/la-firma' },
     { label: 'Servicios', to: '/servicios' },
-    { label: 'Equipo', to: '/equipo' },
+    ...(showTeamPage ? [{ label: 'Equipo', to: '/equipo' }] : []),
     { label: 'Publicaciones', to: '/publicaciones' },
     { label: 'Contacto', to: '/contacto' },
   ] satisfies NavItem[],

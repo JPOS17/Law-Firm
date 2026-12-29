@@ -9,9 +9,11 @@
   <url>
     <loc>https://delgadoabogados.com.mx/servicios</loc>
   </url>
+  <!-- Team page, switched off for now: see showTeamPage in src/content/site.ts
   <url>
     <loc>https://delgadoabogados.com.mx/equipo</loc>
   </url>
+  -->
   <url>
     <loc>https://delgadoabogados.com.mx/publicaciones</loc>
   </url>

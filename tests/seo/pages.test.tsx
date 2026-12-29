@@ -10,7 +10,7 @@ import { servicesPage } from '@/content/pages/services'
 import { teamPage } from '@/content/pages/team'
 import { termsPage } from '@/content/pages/terms'
 import { posts } from '@/content/posts'
-import { site } from '@/content/site'
+import { showTeamPage, site } from '@/content/site'
 import { renderAt } from '../renderAt'
 
 function metaContent(selector: string) {
@@ -25,7 +25,7 @@ const indexablePages = [
   ['/', homePage.seo],
   ['/la-firma', firmPage.seo],
   ['/servicios', servicesPage.seo],
-  ['/equipo', teamPage.seo],
+  ...(showTeamPage ? [['/equipo', teamPage.seo] as const] : []),
   ['/publicaciones', publicationsPage.seo],
   ['/contacto', contactPage.seo],
   ['/enlaces', linksPage.seo],

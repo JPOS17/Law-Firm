@@ -11,7 +11,7 @@ import { servicesPage } from '@/content/pages/services'
 import { teamPage } from '@/content/pages/team'
 import { termsPage } from '@/content/pages/terms'
 import { posts } from '@/content/posts'
-import { site } from '@/content/site'
+import { showTeamPage, site } from '@/content/site'
 import { renderAt } from '../renderAt'
 
 // The heading shown by NotFoundPage. Update this if page title changes.
@@ -59,10 +59,17 @@ describe('routes', () => {
   })
 
   // The "/equipo" route should show the team page with its own heading.
-  it('renders the team page at /equipo', async () => {
+  it.runIf(showTeamPage)('renders the team page at /equipo', async () => {
     renderAt('/equipo')
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Nuestro Equipo' })).toBeVisible()
+  })
+
+  // While it is switched off, its address leads nowhere.
+  it.runIf(!showTeamPage)('has no team page while it is switched off', async () => {
+    renderAt('/equipo')
+
+    expect(await screen.findByRole('heading', { level: 1, name: NOT_FOUND_HEADING })).toBeVisible()
   })
 
   // The "/contacto" route should show the contact page with its own heading.
@@ -96,7 +103,7 @@ describe('routes', () => {
     ['/', homePage.seo.title],
     ['/la-firma', firmPage.seo.title],
     ['/servicios', servicesPage.seo.title],
-    ['/equipo', teamPage.seo.title],
+    ...(showTeamPage ? [['/equipo', teamPage.seo.title]] : []),
     ['/publicaciones', publicationsPage.seo.title],
     ['/contacto', contactPage.seo.title],
     ['/enlaces', linksPage.seo.title],

@@ -49,12 +49,12 @@ describe('SiteHeader', () => {
     expect(screen.getByRole('link', { name: site.name })).toHaveAttribute('href', '/')
   })
 
-  // On /equipo, only the Equipo link should be marked as the current page.
+  // On /servicios, only the Servicios link should be marked as the current page.
   // "La Firma" is the control: a different page's link must NOT be marked.
   it('marks the current page', () => {
-    renderHeader('/equipo')
+    renderHeader('/servicios')
 
-    expect(screen.getByRole('link', { name: 'Equipo' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Servicios' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('link', { name: 'La Firma' })).not.toHaveAttribute('aria-current')
   })
 })
@@ -87,10 +87,10 @@ describe('SiteHeader mobile menu', () => {
 
   // Choosing a link closes the menu, even when it is the link for the page you are already on.
   it('closes when a link is chosen', async () => {
-    const user = renderHeader('/equipo')
+    const user = renderHeader('/servicios')
 
     await user.click(menuButton())
-    await user.click(screen.getByRole('link', { name: 'Equipo' }))
+    await user.click(screen.getByRole('link', { name: 'Servicios' }))
 
     expect(menuButton()).toHaveAttribute('aria-expanded', 'false')
   })
@@ -122,7 +122,7 @@ describe('SiteHeader mobile menu', () => {
     expect(menuButton()).toHaveAttribute('aria-expanded', 'true')
 
     await act(async () => {
-      await router.navigate('/equipo')
+      await router.navigate('/servicios')
     })
     expect(menuButton()).toHaveAttribute('aria-expanded', 'false')
 

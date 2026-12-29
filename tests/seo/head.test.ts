@@ -67,7 +67,10 @@ describe('robots.txt', () => {
 })
 
 describe('sitemap.xml', () => {
-  const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
+  // Addresses inside comments don't count
+  const listed = [...sitemap.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    (match) => match[1],
+  )
 
   // Every page a visitor can reach from the menus or the footer, the home page, and every article.
   it('lists exactly the real pages of the site, on the site domain', () => {
