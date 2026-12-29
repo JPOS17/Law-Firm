@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router'
 import { RootLayout } from '@/app/RootLayout'
 import { heroImages } from '@/content/images'
+import { showTeamPage } from '@/content/site'
 import { preloadImage } from '@/lib/preloadImage'
 
 import { ErrorPage } from '@/pages/ErrorPage'
@@ -39,7 +40,8 @@ export const routes: RouteObject[] = [
       { index: true, element: <HomePage />, loader: loadHomeImage },
       { path: 'la-firma', element: <FirmPage />, loader: loadInnerImage },
       { path: 'servicios', element: <ServicesPage />, loader: loadInnerImage },
-      { path: 'equipo', element: <TeamPage />, loader: loadInnerImage },
+      // Switched on and off in content/site.ts
+      ...(showTeamPage ? [{ path: 'equipo', element: <TeamPage />, loader: loadInnerImage }] : []),
       { path: 'publicaciones', element: <PublicationsPage />, loader: loadInnerImage },
       { path: 'publicaciones/:slug', element: <PublicationPage /> },
       { path: 'contacto', element: <ContactPage />, loader: loadInnerImage },

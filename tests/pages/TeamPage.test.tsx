@@ -1,9 +1,11 @@
 import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { attorneys } from '@/content/attorneys'
+import { showTeamPage } from '@/content/site'
 import { renderAt } from '../renderAt'
 
-describe('TeamPage', () => {
+// Skipped while the page is switched off
+describe.runIf(showTeamPage)('TeamPage', () => {
   // Unlike the home page preview, this page lists every attorney.
   it('lists every attorney', async () => {
     renderAt('/equipo')
