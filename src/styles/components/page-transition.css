@@ -1,0 +1,84 @@
+/* The slide between the home page and the practice areas. It only runs for links marked
+   viewTransition, and for the Back button after using one. Browsers without view
+   transitions just change page. */
+
+/* Named apart from the rest, so that the header stays still while the page moves */
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-group(site-header) {
+  z-index: 2;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  height: 100%;
+  animation-duration: 1.3s;
+  animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+
+/* Forward: the new page slides over from the right while the old one drifts left */
+::view-transition-old(root) {
+  animation-name: page-drift-away;
+}
+
+::view-transition-new(root) {
+  animation-name: page-slide-over;
+}
+
+/* Back to the home page: the same movement in reverse. The selector looks at the page
+   being arrived at, which is the one in the document while the transition runs. */
+:root:has(.area-panels)::view-transition-old(root) {
+  z-index: 1;
+  animation-name: page-slide-away;
+}
+
+:root:has(.area-panels)::view-transition-new(root) {
+  animation-name: page-drift-back;
+}
+
+@keyframes page-slide-over {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes page-drift-away {
+  to {
+    opacity: 0.2;
+    transform: translateX(-30%);
+  }
+}
+
+@keyframes page-slide-away {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes page-drift-back {
+  from {
+    opacity: 0.2;
+    transform: translateX(-30%);
+  }
+}
+
+/* With animations turned off on the device, pages change at once */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

@@ -114,6 +114,58 @@
   }
 }
 
+/* Home page photos that take turns. These rules come after the sizes above, so that the
+   waiting photos stay hidden at every screen width. */
+.hero__image--slide {
+  transition:
+    opacity 1.6s,
+    transform 0s 1.6s;
+}
+
+.hero .hero__image--slide[data-active='false'] {
+  opacity: 0;
+}
+
+.hero__image--slide[data-active='true'] {
+  transform: scale(1.08);
+  transition:
+    opacity 1.6s,
+    transform 8s linear;
+}
+
+@starting-style {
+  .hero__image--slide[data-active='true'] {
+    transform: scale(1);
+  }
+}
+
+.hero__dots {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-2);
+  display: flex;
+  gap: var(--space-2);
+}
+
+.hero__dot {
+  width: 3rem;
+  height: 2rem;
+  border: 0;
+  background: linear-gradient(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.4)) center / 100% 2px
+    no-repeat;
+  cursor: pointer;
+}
+
+.hero__dot[aria-current='true'] {
+  background-image: linear-gradient(var(--color-accent-300), var(--color-accent-300));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__image--slide[data-active='true'] {
+    transform: none;
+  }
+}
+
 /* Office details strip, directly under the home hero */
 .office-strip {
   border-bottom: 1px solid var(--color-border);

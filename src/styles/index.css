@@ -13,6 +13,7 @@
 @import './components/intro.css' layer(components);
 @import './components/detail-list.css' layer(components);
 @import './components/area-panels.css' layer(components);
+@import './components/page-transition.css' layer(components);
 @import './components/process.css' layer(components);
 @import './components/contact-band.css' layer(components);
 @import './components/cta-band.css' layer(components);
@@ -21,6 +22,6 @@
 @import './components/links.css' layer(components);
 @import './components/form.css' layer(components);
 @import './components/contact.css' layer(components);
-@import './components/pillars.css' layer(components);
+@import './components/values-slider.css' layer(components);
 @import './components/service-explorer.css' layer(components);
 @import './components/framed-image.css' layer(components);

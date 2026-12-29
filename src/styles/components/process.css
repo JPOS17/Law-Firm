@@ -1,40 +1,82 @@
-/* A real sequence, so it earns its numbers: a line runs through the four stages */
+/* A real sequence, so it earns its numbers: a line runs through the stages. On phones it
+   runs down the side, and on wide screens across the top. */
 .process {
-  position: relative;
+  --circle: 3.5rem;
+
   display: grid;
-  gap: var(--space-12);
-  padding: 0 0 0 var(--space-8);
-  border-left: 1px solid color-mix(in srgb, var(--color-accent-300) 40%, transparent);
+  gap: var(--space-6);
+  padding: 0;
   list-style: none;
   counter-reset: step;
 }
 
+/* The title of this section sits in the middle, above the line */
+.section:has(.process) .section__head {
+  text-align: center;
+}
+
+.section:has(.process) .section__title::before,
+.section:has(.process) .section__intro {
+  margin-inline: auto;
+}
+
 .process__step {
   position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
 }
 
+/* The numbered circle */
 .process__step::before {
-  content: counter(step, decimal-leading-zero);
+  content: counter(step);
   counter-increment: step;
-  display: block;
-  margin-bottom: var(--space-3);
-  color: var(--color-accent-300);
-  font-family: var(--font-heading);
-  font-size: var(--text-2xl);
-  font-weight: 300;
-  font-variant-numeric: lining-nums;
-}
-
-/* The dot where each stage meets the line */
-.process__step::after {
-  content: '';
-  position: absolute;
-  top: 0.9rem;
-  left: calc(-1 * var(--space-8) - 5px);
-  width: 9px;
-  height: 9px;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  width: var(--circle);
+  height: var(--circle);
+  place-items: center;
+  border: 2px solid var(--color-accent-300);
   border-radius: 50%;
   background: var(--color-accent-300);
+  color: var(--color-primary-900);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+}
+
+/* The line from each circle to the next: a faint track, and the drawn part over it */
+.process__line {
+  position: absolute;
+  top: var(--circle);
+  bottom: calc(-1 * var(--space-6));
+  left: calc(var(--circle) / 2 - 1px);
+  width: 2px;
+  background: color-mix(in srgb, var(--color-accent-300) 20%, transparent);
+}
+
+.process__line::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent-300);
+  transform-origin: top left;
+}
+
+.process__card {
+  flex: 1;
+  padding: var(--space-6);
+  border-top: 3px solid var(--color-accent-300);
+  background: rgb(255 255 255 / 0.05);
+  transition:
+    background-color 0.3s,
+    translate 0.3s;
+}
+
+.process__card:hover {
+  background: rgb(255 255 255 / 0.12);
+  translate: 0 -6px;
 }
 
 .process__title {
@@ -43,40 +85,73 @@
 
 .process__description {
   margin-top: var(--space-3);
-  max-width: 34ch;
 }
 
-@media (min-width: 48rem) {
+/* Before the list is on screen */
+.process[data-state='waiting'] .process__step::before {
+  border-color: rgb(255 255 255 / 0.2);
+  background: var(--color-primary-900);
+  color: var(--color-neutral-200);
+}
+
+.process[data-state='waiting'] .process__card {
+  opacity: 0;
+  transform: translateY(2.5rem);
+}
+
+.process[data-state='waiting'] .process__line::before {
+  scale: 1 0;
+}
+
+/* Each stage follows the one before it */
+.process[data-state='playing'] .process__step {
+  --delay: calc(var(--index) * 1.2s);
+}
+
+.process[data-state='playing'] .process__step::before {
+  transition:
+    background-color 0.5s var(--delay),
+    border-color 0.5s var(--delay),
+    color 0.5s var(--delay);
+}
+
+.process[data-state='playing'] .process__card {
+  transition:
+    opacity 0.8s var(--delay),
+    transform 0.8s var(--ease-out) var(--delay),
+    background-color 0.3s,
+    translate 0.3s;
+}
+
+.process[data-state='playing'] .process__line::before {
+  transition: scale 1.2s linear var(--delay);
+}
+
+@media (min-width: 64rem) {
   .process {
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-6);
-    padding: var(--space-8) 0 0;
-    border-left: 0;
-    border-top: 1px solid color-mix(in srgb, var(--color-accent-300) 40%, transparent);
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    gap: var(--space-4);
   }
 
-  .process__step::after {
-    top: calc(-1 * var(--space-8) - 5px);
-    left: 0;
+  .process__step {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
-  /* Draws the line once, as the stages scroll into view (where the browser supports it) */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .process {
-        border-top-color: transparent;
-        background: linear-gradient(var(--color-accent-300), var(--color-accent-300)) top left / 0%
-          1px no-repeat;
-        animation: draw-line linear both;
-        animation-timeline: view();
-        animation-range: entry 20% cover 45%;
-      }
-    }
+  .process__card {
+    width: 100%;
   }
-}
 
-@keyframes draw-line {
-  to {
-    background-size: 100% 1px;
+  .process__line {
+    top: calc(var(--circle) / 2 - 1px);
+    bottom: auto;
+    left: 50%;
+    width: calc(100% + var(--space-4));
+    height: 2px;
+  }
+
+  .process[data-state='waiting'] .process__line::before {
+    scale: 0 1;
   }
 }

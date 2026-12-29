@@ -21,6 +21,9 @@ export function ServiceExplorer({ services }: ServiceExplorerProps) {
   const [selected, setSelected] = useState(fromHash)
   const [open, setOpen] = useState(fromHash !== undefined)
   const [lastHash, setLastHash] = useState(hash)
+  // The text only animates in after a click on a card. Someone arriving from a link has
+  // already chosen, so the details are simply there.
+  const [animate, setAnimate] = useState(false)
   const stage = useRef<HTMLDivElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
   // Set by a click, so that focus only moves when the visitor did something.
@@ -80,7 +83,7 @@ export function ServiceExplorer({ services }: ServiceExplorerProps) {
   const service = services.find((item) => item.slug === selected)
 
   return (
-    <div ref={stage} className="explorer" data-open={open}>
+    <div ref={stage} className="explorer" data-open={open} data-animate={animate}>
       <ul className="explorer__cards" data-count={services.length} inert={open}>
         {services.map((item, index) => (
           <li key={item.slug}>
@@ -92,6 +95,7 @@ export function ServiceExplorer({ services }: ServiceExplorerProps) {
                 data-variant={index % 4}
                 onClick={() => {
                   moveFocus.current = true
+                  setAnimate(true)
                   setSelected(item.slug)
                   setOpen(true)
                 }}

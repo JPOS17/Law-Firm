@@ -15,6 +15,8 @@ export function AreaPanels({ services }: AreaPanelsProps) {
             className="area-panels__link"
             to={`/servicios#${service.slug}`}
             data-variant={index % 4}
+            // Slides between the pages, both ways: see page-transition.css
+            viewTransition
           >
             {/* Until an area has a photo, its colored background shows */}
             {service.image && <img className="area-panels__photo" src={service.image.src} alt="" />}
