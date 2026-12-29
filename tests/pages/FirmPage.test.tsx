@@ -11,7 +11,7 @@ describe('FirmPage', () => {
     expect(await screen.findByRole('heading', { level: 2, name: 'Quiénes somos' })).toBeVisible()
   })
 
-  // The values appear as short pillar names, followed by one paragraph that explains them all.
+  // Every value is in the slider, followed by one paragraph that sums them up.
   it('shows every value as a pillar, with one summary paragraph', async () => {
     renderAt('/la-firma')
 
@@ -20,17 +20,7 @@ describe('FirmPage', () => {
     const names = within(region)
       .getAllByRole('listitem')
       .map((item) => item.textContent)
-    expect(names).toEqual(values.items)
+    expect(names).toEqual(values.items.map((item) => item.name + item.description))
     expect(within(region).getByText(values.summary)).toBeVisible()
-  })
-
-  // Each value does not get its own heading or description any more.
-  it('does not give each value its own heading', async () => {
-    renderAt('/la-firma')
-
-    await screen.findByRole('heading', { level: 2, name: 'Nuestros valores' })
-    for (const item of values.items) {
-      expect(screen.queryByRole('heading', { name: item })).not.toBeInTheDocument()
-    }
   })
 })

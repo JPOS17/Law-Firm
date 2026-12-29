@@ -20,3 +20,14 @@ export const logoReversedImage = { ...logoImage, src: logoReversed } as const
 // To add it: save the file in src/assets, import it at the top of this file, and replace
 // "undefined" with { src: yourImport, alt: 'what the photo shows' }.
 export const introImage: Photo | undefined = undefined
+
+// The three photos that take turns at the top of the home page. To use your own, save them
+// in src/assets, import them at the top of this file and put them here. The first one shows
+// when the page opens: keep it the same as heroImages.home, which is loaded early.
+// "position" says which part to keep in view when the photo is cropped.
+export const homeSlides: { src: string; position?: string }[] = [
+  { src: heroImages.home },
+  { src: officeImage },
+  // TODO(client): a stand-in until there is a third photo
+  { src: officeImage, position: '50% 15%' },
+]

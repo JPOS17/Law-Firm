@@ -44,6 +44,18 @@ describe('ServicesPage', () => {
     expect(card).toHaveFocus()
   })
 
+  // The entrance animation belongs to clicks on this page, not to links from elsewhere.
+  it('animates the details after a click, but not when arriving from a link', async () => {
+    renderAt(`/servicios#${services[2]?.slug}`)
+    const user = userEvent.setup({ delay: null })
+    const details = await screen.findByRole('region', { name: services[2]?.title })
+    expect(details.parentElement).toHaveAttribute('data-animate', 'false')
+
+    await user.click(screen.getByRole('button', { name: /Todas las áreas/ }))
+    await user.click(screen.getByRole('button', { name: services[1]?.title }))
+    expect(details.parentElement).toHaveAttribute('data-animate', 'true')
+  })
+
   // Arriving from a link like /servicios#area-de-practica-3 opens that area.
   it('opens the area named in the address', async () => {
     const target = services[2]

@@ -1,0 +1,187 @@
+/* The section is the frame for the backgrounds */
+.section:has(.values-slider) {
+  position: relative;
+  isolation: isolate;
+}
+
+.values-slider__backdrops {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+}
+
+.values-slider__backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 80% 25%,
+    hsl(var(--hue) 40% 38%),
+    var(--color-primary-900) 70%
+  );
+  opacity: 0;
+  transform: translateX(4%) scale(1.08);
+  transition:
+    opacity 1.3s,
+    transform 1.6s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.values-slider__backdrop[data-active='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+.values-slider__backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Navy shade over a photo, heavier on the side with the text */
+.values-slider__backdrop:has(img)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(15 26 43 / 0.92), rgb(15 26 43 / 0.62));
+}
+
+.values-slider__placeholder {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-8);
+  color: rgb(255 255 255 / 0.6);
+}
+
+.values-slider__view {
+  overflow: clip;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.values-slider__track {
+  display: flex;
+  padding: 0;
+  list-style: none;
+  transition: transform 1.3s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.values-slider__slide {
+  display: flex;
+  flex: 0 0 100%;
+  min-width: 0;
+  min-height: 20rem;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.values-slider__name {
+  color: inherit;
+  font-size: clamp(2.5rem, 9vw, 7rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.values-slider__description {
+  max-width: 45ch;
+  margin-top: var(--space-4);
+  font-size: var(--text-lg);
+}
+
+.values-slider__slide[data-active='true'] > * {
+  animation: values-in 0.9s ease 0.6s backwards;
+}
+
+.values-slider__slide[data-active='true'] > p {
+  animation-delay: 0.8s;
+}
+
+.values-slider__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  /* Lines the first arrow up with the text above it */
+  margin-left: -0.8rem;
+}
+
+.values-slider__arrow {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: rgb(255 255 255 / 0.7);
+  font: inherit;
+  font-size: var(--text-lg);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.values-slider__arrow:hover {
+  color: var(--color-accent-300);
+}
+
+.values-slider__count {
+  min-width: 3.5rem;
+  color: rgb(255 255 255 / 0.7);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.values-slider__names {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+
+.values-slider__button {
+  position: relative;
+  min-height: 2.75rem;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-top: 2px solid rgb(255 255 255 / 0.2);
+  background: transparent;
+  color: rgb(255 255 255 / 0.7);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.values-slider__button:hover,
+.values-slider__button[aria-current='true'] {
+  color: #fff;
+}
+
+.values-slider__button[aria-current='true'] {
+  border-top-color: var(--color-accent-500);
+}
+
+/* Fills the line above the name while the next value is on its way */
+.values-slider__progress {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #fff;
+  transform-origin: left;
+  animation: values-progress 5s linear;
+}
+
+@keyframes values-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes values-in {
+  from {
+    opacity: 0;
+    transform: translateX(4rem);
+  }
+}
+
+.values-summary {
+  max-width: 65ch;
+  margin-top: var(--space-12);
+}

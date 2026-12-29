@@ -1,8 +1,8 @@
 import { CallToAction } from '@/components/CallToAction'
 import { Hero } from '@/components/Hero'
-import { Pillars } from '@/components/Pillars'
 import { Section } from '@/components/Section'
 import { Seo } from '@/components/Seo'
+import { ValuesSlider } from '@/components/ValuesSlider'
 import { heroImages } from '@/content/images'
 import { firmPage } from '@/content/pages/firm'
 import { values } from '@/content/values'
@@ -22,7 +22,8 @@ export function FirmPage() {
         </div>
       </Section>
       <Section title={page.values.title} tone="dark" layout="stacked">
-        <Pillars items={values.items} summary={values.summary} />
+        <ValuesSlider items={values.items} />
+        <p className="values-summary">{values.summary}</p>
       </Section>
       <CallToAction {...page.callToAction} />
     </>
