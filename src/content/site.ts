@@ -45,7 +45,7 @@ export const site = {
   address,
   phone: { label: '449 793 4407', href: 'tel:+524497934407' },
   email: 'contacto@delgadoabogados.com.mx',
-  whatsapp: { href: 'https://wa.me/524491024287' },
+  whatsapp: { label: '449 102 4287', href: 'https://wa.me/524491024287' },
   officeHours,
   hours: `${officeHours.days}, ${officeHours.morning} ${officeHours.afternoon}`,
   map: {

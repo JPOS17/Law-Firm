@@ -1,0 +1,151 @@
+/* Three large cards that overlap the bottom of the page banner */
+.quick-contacts {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-4);
+  margin-top: calc(-1 * var(--space-8));
+  padding: 0;
+  list-style: none;
+}
+
+.quick-contacts__card {
+  display: grid;
+  height: 100%;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-6);
+  border-top: 3px solid var(--color-accent-700);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 10px 30px rgb(15 26 43 / 0.12);
+  text-decoration: none;
+  transition: translate 0.3s;
+}
+
+.quick-contacts__card:hover {
+  color: var(--color-text);
+  translate: 0 -5px;
+}
+
+.quick-contacts__way {
+  color: var(--color-accent-700);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.quick-contacts__value {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+
+.quick-contacts__hint {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 64rem) {
+  .quick-contacts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* The rest of the contact page: a centered banner, and the form and office in two boxes */
+.contact-page > .hero {
+  text-align: center;
+}
+
+.contact-page > .hero * {
+  margin-inline: auto;
+}
+
+.contact-page .container {
+  max-width: 66rem;
+}
+
+.contact-boxes {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-12);
+}
+
+.contact-box {
+  min-width: 0;
+  padding: var(--space-6);
+  background: var(--color-surface);
+}
+
+.contact-box__title,
+.contact-box .contact-details__title {
+  margin-bottom: var(--space-6);
+  font-size: var(--text-xl);
+}
+
+.contact-box.contact-aside {
+  align-content: start;
+  gap: var(--space-6);
+}
+
+.contact-box .location-map__title {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.contact-box .location-map__frame {
+  height: 14rem;
+}
+
+.contact-box .form__submit {
+  justify-self: stretch;
+}
+
+/* The legal notice reads as small print under the button */
+.contact-box .form__notice {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+}
+
+.contact-box .form__notice-title {
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 64rem) {
+  .contact-boxes {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .contact-box {
+    padding: var(--space-8);
+  }
+}
+
+.contact-page > .hero *::before,
+.contact-page > .hero *::after {
+  margin-inline: auto;
+}
+
+/* Room for the cards that overlap the banner */
+.contact-page > .hero {
+  padding-bottom: var(--space-16);
+}
+
+.contact-box .form__submit {
+  justify-content: center;
+  text-align: center;
+}
+
+/* The photo spans the whole banner, dimmed so that the centered text stays readable */
+.contact-page > .hero .hero__image {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+  mask-image: none;
+}

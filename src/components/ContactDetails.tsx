@@ -1,5 +1,4 @@
 import { OfficeHours } from '@/components/OfficeHours'
-import { WhatsAppLink } from '@/components/WhatsAppLink'
 import { site } from '@/content/site'
 
 export function ContactDetails() {
@@ -7,7 +6,7 @@ export function ContactDetails() {
 
   return (
     <div className="contact-details">
-      <h3 className="contact-details__title">Datos de contacto</h3>
+      <h3 className="contact-details__title">Visítenos</h3>
       <dl className="contact-details__list">
         <div>
           <dt className="contact-details__term">Dirección</dt>
@@ -20,24 +19,6 @@ export function ContactDetails() {
               {address.postalCode} {address.city}
               <span className="visually-hidden"> (abre Google Maps en una pestaña nueva)</span>
             </a>
-          </dd>
-        </div>
-        <div>
-          <dt className="contact-details__term">Teléfono</dt>
-          <dd className="contact-details__value">
-            <a href={site.phone.href}>{site.phone.label}</a>
-          </dd>
-        </div>
-        <div>
-          <dt className="contact-details__term">Correo electrónico</dt>
-          <dd className="contact-details__value">
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-          </dd>
-        </div>
-        <div>
-          <dt className="contact-details__term">WhatsApp</dt>
-          <dd className="contact-details__value">
-            <WhatsAppLink />
           </dd>
         </div>
         <div>

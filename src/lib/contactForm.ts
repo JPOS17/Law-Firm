@@ -3,6 +3,8 @@ export type ContactValues = {
   email: string
   phone: string
   message: string
+  // The area of practice the visitor picked, if any
+  topic?: string
   consent: boolean
   // Hidden "honeypot" field: people never see it, but bots tend to fill it in.
   website: string
@@ -61,6 +63,8 @@ export async function submitContactForm(values: ContactValues): Promise<void> {
       email: values.email.trim(),
       phone: values.phone.trim(),
       message: values.message.trim(),
+      // Left out when the visitor didn't pick one
+      topic: values.topic || undefined,
     }),
   })
 

@@ -11,7 +11,7 @@ describe('ContactPage', () => {
       await screen.findByRole('heading', { level: 2, name: 'Envíenos un mensaje' }),
     ).toBeVisible()
     expect(screen.getByRole('form', { name: 'Formulario de contacto' })).toBeVisible()
-    expect(screen.getByRole('heading', { level: 3, name: 'Datos de contacto' })).toBeVisible()
+    expect(screen.getByRole('heading', { level: 3, name: 'Visítenos' })).toBeVisible()
     expect(screen.getByTitle('Mapa con la ubicación del despacho')).toBeInTheDocument()
   })
 

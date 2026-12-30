@@ -8,12 +8,9 @@ export const contactPage = {
     description:
       'Contacte a Delgado Gutiérrez Abogados en Aguascalientes: llame, escriba por WhatsApp o envíe un mensaje. Sierra Fría 427, Bosques del Prado Norte.',
   },
-  // TODO: placeholder text, replace with real copy
-  lead: 'Texto de marcador de posición para una breve descripción de lo que hace la firma.',
+  lead: 'Elija cómo prefiere comunicarse con nosotros.',
   form: {
     title: 'Envíenos un mensaje',
-    // TODO: placeholder text, replace with real copy
-    intro: 'Texto de marcador de posición para invitar al visitante a escribir al despacho.',
   },
   // TODO(client): have the firm review this disclaimer (no attorney-client relationship)
   formNotice: {
