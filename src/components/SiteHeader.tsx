@@ -1,9 +1,21 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
-import { logoImage } from '@/content/images'
+import { logoReversedImage } from '@/content/images'
 import { site } from '@/content/site'
 
+// How far down the page the bar turns solid
+const SCROLLED_AFTER = 40
+
+function subscribeToScroll(onChange: () => void) {
+  window.addEventListener('scroll', onChange, { passive: true })
+  return () => {
+    window.removeEventListener('scroll', onChange)
+  }
+}
+
+// See-through over a page's banner until the visitor scrolls: see site-header.css
 export function SiteHeader() {
+  const scrolled = useSyncExternalStore(subscribeToScroll, () => window.scrollY > SCROLLED_AFTER)
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
   const [lastPath, setLastPath] = useState(pathname)
@@ -37,10 +49,10 @@ export function SiteHeader() {
   }, [open])
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-scrolled={scrolled} data-open={open}>
       <div className="container site-header__inner">
         <Link to="/" className="site-header__brand">
-          <img {...logoImage} className="site-header__logo" alt={site.name} />
+          <img {...logoReversedImage} className="site-header__logo" alt={site.name} />
         </Link>
         <button
           ref={buttonRef}
