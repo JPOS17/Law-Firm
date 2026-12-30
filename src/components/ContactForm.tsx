@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { Link } from 'react-router'
 import { FormField } from '@/components/FormField'
 import { contactPage } from '@/content/pages/contact'
+import { services } from '@/content/services'
 import { submitContactForm, validateContactForm } from '@/lib/contactForm'
 import type { ContactErrors } from '@/lib/contactForm'
 
@@ -14,10 +15,14 @@ function getText(data: FormData, name: string) {
   return typeof value === 'string' ? value : ''
 }
 
+// The areas of practice, so the firm knows who should answer
+const topics = [...services.map((service) => service.title), 'Otro']
+
 export function ContactForm() {
   const [errors, setErrors] = useState<ContactErrors>({})
   const [status, setStatus] = useState<Status>('idle')
   const consentId = useId()
+  const topicId = useId()
   const noticeId = useId()
   const consentErrorId = `${consentId}-error`
 
@@ -30,6 +35,7 @@ export function ContactForm() {
       email: getText(data, 'email'),
       phone: getText(data, 'phone'),
       message: getText(data, 'message'),
+      topic: getText(data, 'topic'),
       consent: data.get('consent') === 'on',
       website: getText(data, 'website'),
     }
@@ -66,31 +72,40 @@ export function ContactForm() {
         void handleSubmit(event)
       }}
     >
-      <aside className="form__notice" aria-labelledby={noticeId}>
-        <h3 id={noticeId} className="form__notice-title">
-          {contactPage.formNotice.title}
-        </h3>
-        <p>{contactPage.formNotice.text}</p>
-      </aside>
-
       <p className="form__note">Los campos marcados con * son obligatorios.</p>
 
+      <div className="form-field">
+        <label className="form-field__label" htmlFor={topicId}>
+          ¿Sobre qué tema? (opcional)
+        </label>
+        <select className="form-field__control" id={topicId} name="topic" defaultValue="">
+          <option value="">Seleccione un tema</option>
+          {topics.map((topic) => (
+            <option key={topic} value={topic}>
+              {topic}
+            </option>
+          ))}
+        </select>
+      </div>
+
       <FormField label="Nombre" name="name" autoComplete="name" required error={errors.name} />
-      <FormField
-        label="Correo electrónico"
-        name="email"
-        type="email"
-        autoComplete="email"
-        required
-        error={errors.email}
-      />
-      <FormField
-        label="Teléfono (opcional)"
-        name="phone"
-        type="tel"
-        autoComplete="tel"
-        error={errors.phone}
-      />
+      <div className="form__pair">
+        <FormField
+          label="Correo electrónico"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          error={errors.email}
+        />
+        <FormField
+          label="Teléfono (opcional)"
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          error={errors.phone}
+        />
+      </div>
       <FormField label="Mensaje" name="message" as="textarea" required error={errors.message} />
 
       <div className="form-field">
@@ -131,6 +146,13 @@ export function ContactForm() {
       <button className="button form__submit" type="submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Enviando…' : 'Enviar mensaje'}
       </button>
+
+      <aside className="form__notice" aria-labelledby={noticeId}>
+        <h3 id={noticeId} className="form__notice-title">
+          {contactPage.formNotice.title}
+        </h3>
+        <p>{contactPage.formNotice.text}</p>
+      </aside>
 
       <div role="status">
         {status === 'sent' && (
